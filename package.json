@@ -1,0 +1,71 @@
+{
+  "name": "walk-easy",
+  "version": "1.0.0",
+  "description": "Stress-Free Moving & Home Services Platform",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "mobile",
+    "admin",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:admin\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python manage.py runserver",
+    "dev:admin": "cd admin && npm run dev",
+    "dev:mobile": "cd mobile && npm start",
+    "build": "npm run build:frontend && npm run build:admin && npm run build:mobile",
+    "build:frontend": "cd frontend && npm run build",
+    "build:admin": "cd admin && npm run build",
+    "build:mobile": "cd mobile && npm run build",
+    "test": "npm run test:frontend && npm run test:backend && npm run test:mobile",
+    "test:frontend": "cd frontend && npm test",
+    "test:backend": "cd backend && python manage.py test",
+    "test:mobile": "cd mobile && npm test",
+    "lint": "npm run lint:frontend && npm run lint:mobile && npm run lint:admin",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:mobile": "cd mobile && npm run lint",
+    "lint:admin": "cd admin && npm run lint",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "setup": "npm install && npm run setup:frontend && npm run setup:mobile && npm run setup:admin && npm run setup:backend",
+    "setup:frontend": "cd frontend && npm install",
+    "setup:mobile": "cd mobile && npm install",
+    "setup:admin": "cd admin && npm install",
+    "setup:backend": "cd backend && pip install -r requirements.txt",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.0.3",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.0.2"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md}": [
+      "prettier --write",
+      "git add"
+    ]
+  },
+  "keywords": [
+    "moving-services",
+    "marketplace",
+    "home-services",
+    "react",
+    "django",
+    "typescript"
+  ],
+  "author": "Walk Easy Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/walk-easy.git"
+  }
+}
